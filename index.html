@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prime Number</title>
+</head>
+<body>
+    <h2>Prime Number</h2>
+    
+    Number: <input type="number" id="num" value="7">
+    <button onclick="checkPrime()">Check Prime</button>
+    
+    <p id="result"></p>
+
+    <script>
+        function checkPrime() {
+            var num = parseInt(document.getElementById("num").value);
+            var count = 0;
+            var factors = "";
+            var isFirst = true;
+            
+            for(var i = 1; i <= num; i++) {
+                if(num % i == 0) {
+                    count++;
+                    
+                    if(isFirst) {
+                        factors += i;
+                        isFirst = false;
+                    } else {
+                        factors += ", " + i;
+                    }
+                }
+            }
+            
+            var result = "Factors: " + factors + "<br>";
+            result += "Count: " + count + "<br>";
+            
+            if(count == 2) {
+                result += num + ' is Prime Number';
+            }
+            else {
+                result += num + ' is Not Prime Number';
+            }
+            
+            document.getElementById('result').innerHTML = result;
+        }
+    </script>
+</body>
+</html>
